@@ -1,24 +1,39 @@
 #include <iostream>
-#include <vector>
 #include <chrono>
 #include <string>
-#include <utility>
+#include "DataSet.h"
+#include "Participants.h"
 using namespace std;
 using namespace chrono;
 int main() {
     struct Alg {
         string name;
         string student;
-        int (*func)(vector<pair<int, int>>&, int);
+        Participant func;
     };
-    vector<pair<int, int>> items1 = {
-        {2, 3},
-        {3, 4},
-        {4, 5}
+    Alg algs[] = {
+        {"BruteForce", "Pashkevich", bruteForce},
+        {"TopDown", "Sazhina", topDown},
+        {"Greedy", "Abdrashitov", greedy},
+        {"SparseDP", "Prokudin", sparseDP}
     };
-    int capacity1 = 5;
-    vector<pair<vector<pair<int, int>>, int>> tests = {
-        {items1, capacity1}
-    };
+    auto tests = GenerateDataSets();
+    int i = 1;
+    for (auto& test : tests) {
+        cout << "Test " << i << ": " << test.name << endl;
+        cout << "Expected: " << test.expected << endl;
+        for (auto& a : algs) {
+            auto copy = test.items;
+            auto start = steady_clock::now();
+            int result = a.func(copy, test.capacity);
+            auto end = steady_clock::now();
+            auto time = duration_cast<microseconds>(end - start);
+            cout << a.name << " " << a.student
+                 << ": " << time.count() << " mcs"
+                 << ", result=" << result << endl;
+        }
+        cout << endl;
+        i++;
+    }
     return 0;
 }
