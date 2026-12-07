@@ -1,4 +1,3 @@
-
 #pragma once
 #include <vector>
 #include <string>
@@ -14,7 +13,6 @@ struct DataSet {
 
 inline vector<DataSet> GenerateDataSets() {
     return {
-
         // Pashkevich: тест 1 - небольшой набор
         {"BruteForce Best",
          {{2, 3}, {3, 4}, {4, 5}},
@@ -36,7 +34,7 @@ inline vector<DataSet> GenerateDataSets() {
                {2, 5}, {9, 16}, {7, 13}
            },
            45, 87},
-        
+
         // Prokudin: небольшой набор;
         {"Prokudin Small",
          {{2, 3}, {3, 4}, {4, 5}, {5, 8}},
@@ -56,8 +54,10 @@ inline vector<DataSet> GenerateDataSets() {
          {{1, 1}, {2, 2}, {4, 4}, {8, 8}, {16, 16}, {32, 32},
           {64, 64}, {128, 128}, {256, 256}, {512, 512},
           {1024, 1024}, {2048, 2048}},
-         4095, 4095}
+         4095, 4095},
 
-
+        {"Abdrashitov: all items fit", {{2, 12}, {3, 15}, {5, 20}}, 10, 47},
+        {"Abdrashitov: greedy is not optimal", {{10, 60}, {20, 100}, {30, 120}}, 50, 220},
+        {"Abdrashitov: no item fits", {{6, 30}, {7, 35}, {8, 40}}, 5, 0}
     };
 }
