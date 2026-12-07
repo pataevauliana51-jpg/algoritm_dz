@@ -26,3 +26,4 @@ int greedy(vector<pair<int, int>>& items, int capacity)
 
     return totalValue;
 }
+
