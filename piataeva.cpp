@@ -27,10 +27,11 @@ int main() {
             auto start = steady_clock::now();
             int result = a.func(copy, test.capacity);
             auto end = steady_clock::now();
-            auto time = duration_cast<microseconds>(end - start);
+            auto time = duration<double, micro>(end - start);
             cout << a.name << " " << a.student
                  << ": " << time.count() << " mcs"
-                 << ", result=" << result << endl;
+                 << ", result=" << result 
+                 << ", correct=" << (result == test.expected) << endl;
         }
         cout << endl;
         i++;

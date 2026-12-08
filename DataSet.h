@@ -28,7 +28,7 @@ inline vector<DataSet> GenerateDataSets() {
         // Доминируемых состояний нет: в конце остаются 4096 состояний.
         {"Prokudin Dense Frontier", {{1, 1}, {2, 2}, {4, 4}, {8, 8}, {16, 16}, {32, 32}, {64, 64}, {128, 128}, {256, 256}, {512, 512}, {1024, 1024}, {2048, 2048}}, 4095, 4095},
         {"Abdrashitov: all items fit", {{2, 12}, {3, 15}, {5, 20}}, 10, 47},
-        {"Abdrashitov: greedy is not optimal", {{10, 60}, {20, 100}, {30, 120}}, 50, 220},
+        {"Abdrashitov: greedy is not optimal", {{3, 8}, {4, 10}, {5, 12}}, 9, 22},
         {"Abdrashitov: no item fits", {{6, 30}, {7, 35}, {8, 40}}, 5, 0},
         // Sazhina: тест 1 - небольшой набор
         {"Sazhina Best", {{1, 2}, {2, 4}, {3, 6}, {4, 8}}, 5, 10},
