@@ -39,11 +39,17 @@ int bruteForce(vector<pair<int, int>>& items, int capacity) {
 
     if (capacity < 0) return 0;
 
+    vector<pair<int, int>> suitableItems;
+
     for (const auto& item : items) {
         if (item.first < 0 || item.second < 0) {
             return 0;
         }
+
+        if (item.first <= capacity) {
+            suitableItems.push_back(item);
+        }
     }
 
-    return search(items, 0, capacity, 0);
+    return search(suitableItems, 0, capacity, 0);
 }
