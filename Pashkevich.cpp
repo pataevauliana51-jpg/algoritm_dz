@@ -15,7 +15,7 @@ namespace {
         }
 
         // Вариант 1: не берем предмет
-        int best = search(items, index + 1, capacity,
+        int withoutItem = search(items, index + 1, capacity,
             currentWeight, currentValue);
 
         // Текущий предмет
@@ -31,12 +31,12 @@ namespace {
                 currentValue + value
             );
 
-            if (withItem > best) {
-                best = withItem;
+            if (withItem > withoutItem) {
+                withoutItem = withItem;
             }
         }
 
-        return best;
+        return withoutItem;
     }
 
 }
@@ -45,6 +45,12 @@ int bruteForce(vector<pair<int, int>>& items,
     int capacity) {
 
     if (capacity < 0) return 0;
+
+    for (const auto& item : items) {
+        if (item.first < 0 || item.second < 0) {
+            return 0;
+        }
+    }
 
     return search(items, 0, capacity, 0, 0);
 }
