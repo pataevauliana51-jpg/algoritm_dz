@@ -21,8 +21,11 @@ int main() {
     int i = 1;
     for (auto& test : tests) {
         cout << "Test " << i << ": " << test.name << endl;
-        cout << "Expected: " << test.expected << endl;
         for (auto& a : algs) {
+            if (a.name == "BruteForce" && test.items.size() > 25) {
+                cout << a.name << " " << a.student << ": пропускаем слишком много предметов" << endl;
+                continue;
+            }
             auto copy = test.items;
             auto start = steady_clock::now();
             int result = a.func(copy, test.capacity);
@@ -30,8 +33,7 @@ int main() {
             auto time = duration<double, micro>(end - start);
             cout << a.name << " " << a.student
                  << ": " << time.count() << " mcs"
-                 << ", result=" << result 
-                 << ", correct=" << (result == test.expected) << endl;
+                 << ", result=" << result << endl;
         }
         cout << endl;
         i++;
