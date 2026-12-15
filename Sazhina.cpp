@@ -29,8 +29,33 @@ static int solve(const vector<pair<int, int>>& items,
     return best;
 }
 
-int topDown(vector<pair<int, int>>& items, int capacity) {
+int topDown(vector<pair<int, int>>& items, int capacity,
+    vector<int>& c) {
+
     vector<map<int, int>> memo(items.size());
 
-    return solve(items, 0, capacity, memo);
+    int best = solve(items, 0, capacity, memo);
+
+    c.clear();
+
+    // Восстанавливаем выбранные предметы
+    for (int i = 0; i < items.size(); i++) {
+
+        int weight = items[i].first;
+        int value = items[i].second;
+
+        int skip = solve(items, i + 1, capacity, memo);
+
+        if (weight <= capacity) {
+            int take = value +
+                solve(items, i + 1, capacity - weight, memo);
+
+            if (take > skip) {
+                c.push_back(i);
+                capacity -= weight;
+            }
+        }
+    }
+
+    return best;
 }
