@@ -28,8 +28,8 @@ int main() {
             }
             auto copy = test.items;
             auto start = steady_clock::now();
-            vector<int> c;
-            int result = a.func(copy, test.capacity, c);
+            vector<int> selected;
+            int result = a.func(copy, test.capacity, selected);
             auto end = steady_clock::now();
             auto time = duration<double, micro>(end - start);
             cout << a.name << " " << a.student
