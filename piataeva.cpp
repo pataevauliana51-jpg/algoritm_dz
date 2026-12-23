@@ -27,14 +27,18 @@ int main() {
                 continue;
             }
             auto copy = test.items;
-            auto start = steady_clock::now();
             vector<int> selected;
+            auto start = steady_clock::now();
             int result = a.func(copy, test.capacity, selected);
             auto end = steady_clock::now();
             auto time = duration<double, micro>(end - start);
             cout << a.name << " " << a.student
                  << ": " << time.count() << " mcs"
                  << ", result=" << result << endl;
+            for (int index : selected) {
+                cout << "(" << test.items[index].first << "," << test.items[index].second << ") ";
+            }
+            cout << endl;
         }
         cout << endl;
         i++;
